@@ -271,6 +271,52 @@
         resConfidenceVal.textContent = confPct + "%";
       }
 
+      // Attempts and Streak Data
+      const resAttemptsVal = document.getElementById('res-attempts-val');
+      if (resAttemptsVal) {
+        resAttemptsVal.textContent = `${resultData.attempts || (resultData.metrics && resultData.metrics.attempts) || 5} Moves`;
+      }
+
+      const resStreakVal = document.getElementById('res-streak-val');
+      const resStreakCaption = document.getElementById('res-streak-caption');
+      if (resStreakVal && typeof window.MemoryLogistics !== 'undefined') {
+        const streakInfo = window.MemoryLogistics.getDeviceStreak();
+        resStreakVal.textContent = `${streakInfo.currentStreak} Days`;
+        if (resStreakCaption) {
+          resStreakCaption.textContent = `Best: ${streakInfo.longestStreak} Days • Saved permanently on device`;
+        }
+      }
+
+      // 3-Factor Cognitive Performance Breakdown
+      const res3Factor = document.getElementById('res-3factor-breakdown');
+      if (res3Factor && typeof window.MemoryLogistics !== 'undefined') {
+        const p = window.MemoryLogistics.calculatePerformance(
+          (resultData.metrics && resultData.metrics.timeSeconds) || 45,
+          resultData.attempts || (resultData.metrics && resultData.metrics.attempts) || 5,
+          (resultData.metrics && resultData.metrics.matches) || 4,
+          (resultData.metrics && resultData.metrics.totalPairs) || 4
+        );
+        res3Factor.innerHTML = `
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 0.5rem;">
+            <div style="background: rgba(13, 148, 136, 0.08); padding: 0.9rem; border-radius: 8px; border-left: 4px solid var(--accent-teal);">
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--accent-teal);">1. ACCURACY (45%)</div>
+              <div style="font-size: 1.3rem; font-weight: 800; color: var(--primary-navy);">${p.accuracyStr}</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">+${p.pointsBreakdown.accuracyPoints} score points</div>
+            </div>
+            <div style="background: rgba(37, 99, 235, 0.08); padding: 0.9rem; border-radius: 8px; border-left: 4px solid var(--accent-blue);">
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--accent-blue);">2. ATTEMPTS TAKEN (30%)</div>
+              <div style="font-size: 1.3rem; font-weight: 800; color: var(--primary-navy);">${p.attempts} moves</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Optimal: ${p.optimalAttempts} • +${p.pointsBreakdown.attemptsPoints} pts</div>
+            </div>
+            <div style="background: rgba(245, 158, 11, 0.08); padding: 0.9rem; border-radius: 8px; border-left: 4px solid var(--warning-amber);">
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--warning-amber);">3. TIME PACING (25%)</div>
+              <div style="font-size: 1.3rem; font-weight: 800; color: var(--primary-navy);">${p.durationStr}</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">${p.pacingStyle} • +${p.pointsBreakdown.timePoints} pts</div>
+            </div>
+          </div>
+        `;
+      }
+
       const resDifficultyReason = document.getElementById('res-difficulty-reason');
       if (resDifficultyReason) {
         resDifficultyReason.textContent = (resultData.aiReport && resultData.aiReport.difficultyReason) ||
@@ -369,38 +415,72 @@
         history = SAHAAYA_DEFAULT_HISTORY;
       }
 
+      // Device Streak & Streak Performance
+      if (typeof window.MemoryLogistics !== 'undefined') {
+        const streakPerf = window.MemoryLogistics.getStreakPerformanceSummary();
+        const streakCountEl = document.getElementById('progress-streak-count');
+        if (streakCountEl) streakCountEl.textContent = `${streakPerf.currentStreak} Days`;
+
+        const streakBestEl = document.getElementById('progress-streak-best');
+        if (streakBestEl) streakBestEl.textContent = `${streakPerf.bestStreak} Days Best`;
+
+        const streakAvgScoreEl = document.getElementById('progress-streak-avg-score');
+        if (streakAvgScoreEl) streakAvgScoreEl.textContent = `${streakPerf.avgScore}/100`;
+
+        const streakAvgAccEl = document.getElementById('progress-streak-avg-acc');
+        if (streakAvgAccEl) streakAvgAccEl.textContent = `${streakPerf.avgAccuracy}%`;
+
+        const streakMilestoneEl = document.getElementById('progress-streak-milestone');
+        if (streakMilestoneEl) {
+          streakMilestoneEl.innerHTML = `<span style="font-size:1.4rem;">${streakPerf.milestone.icon}</span> <strong>${streakPerf.milestone.title}</strong> — ${streakPerf.milestone.desc}`;
+        }
+      }
+
       // History Table render
       const tbody = document.getElementById('progress-history-tbody');
       if (tbody) {
         tbody.innerHTML = '';
-        history.forEach(item => {
-          const tr = document.createElement('tr');
-          tr.className = 'progress-table-row';
-          tr.innerHTML = `
-            <td style="padding: 1.1rem 1rem; font-weight: 600; color: var(--primary-navy);">
-              <div style="font-size: var(--text-base); font-weight: 700;">${item.gameName}</div>
-              <div style="font-size: 0.9rem; color: var(--text-muted);">${item.date} • ${item.time}</div>
-            </td>
-            <td style="padding: 1.1rem 1rem;">
-              <span class="badge ${item.gameType === 'memory' ? 'badge-teal' : 'badge-blue'}">
-                ${item.gameType === 'memory' ? 'Memory' : 'Attention'}
-              </span>
-            </td>
-            <td style="padding: 1.1rem 1rem; font-weight: 800; font-size: 1.25rem; color: var(--primary-navy);">
-              ${item.score}/100
-            </td>
-            <td style="padding: 1.1rem 1rem; font-weight: 600; color: var(--text-secondary);">
-              ${item.accuracy}
-            </td>
-            <td style="padding: 1.1rem 1rem; font-weight: 600; color: var(--text-secondary);">
-              ${item.duration}
-            </td>
-            <td style="padding: 1.1rem 1rem;">
-              <span class="badge badge-green">✔ ${item.status}</span>
+        if (!history || history.length === 0) {
+          const emptyTr = document.createElement('tr');
+          emptyTr.innerHTML = `
+            <td colspan="7" style="padding: 2.75rem 1rem; text-align: center; color: var(--text-muted); font-size: 1.05rem;">
+              🌱 No activity sessions recorded yet. Play your first Memory or Attention game to begin tracking your progress!
             </td>
           `;
-          tbody.appendChild(tr);
-        });
+          tbody.appendChild(emptyTr);
+        } else {
+          history.forEach(item => {
+            const tr = document.createElement('tr');
+            tr.className = 'progress-table-row';
+            tr.innerHTML = `
+              <td style="padding: 1.1rem 1rem; font-weight: 600; color: var(--primary-navy);">
+                <div style="font-size: var(--text-base); font-weight: 700;">${item.gameName}</div>
+                <div style="font-size: 0.9rem; color: var(--text-muted);">${item.date} • ${item.time}</div>
+              </td>
+              <td style="padding: 1.1rem 1rem;">
+                <span class="badge ${item.gameType === 'memory' ? 'badge-teal' : 'badge-blue'}">
+                  ${item.gameType === 'memory' ? 'Memory' : 'Attention'}
+                </span>
+              </td>
+              <td style="padding: 1.1rem 1rem; font-weight: 800; font-size: 1.25rem; color: var(--primary-navy);">
+                ${item.score}/100
+              </td>
+              <td style="padding: 1.1rem 1rem; font-weight: 600; color: var(--text-secondary);">
+                ${item.accuracy}
+              </td>
+              <td style="padding: 1.1rem 1rem; font-weight: 600; color: var(--text-secondary);">
+                ${item.attempts || 0} moves
+              </td>
+              <td style="padding: 1.1rem 1rem; font-weight: 600; color: var(--text-secondary);">
+                ${item.duration}
+              </td>
+              <td style="padding: 1.1rem 1rem;">
+                <span class="badge badge-green">✔ ${item.status}</span>
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
       }
 
       // Real-time AI Caregiver Summary Briefing
