@@ -19,7 +19,8 @@
   'use strict';
 
   const STORAGE_KEY_API_KEY = 'sahaaya_gemini_api_key';
-  const DEFAULT_MODEL = 'gemini-3.8-flash';
+  const STORAGE_KEY_MODEL = 'sahaaya_gemini_model';
+  const DEFAULT_MODEL = 'gemini-2.5-flash';
   const DEFAULT_API_KEY = 'AQ.Ab8RN6KU6d46a-jagUMWcg_SDDMqwTR_mNAF84Qq36pup3Ajvg';
 
   // System Prompt Builder for SahaayaMind

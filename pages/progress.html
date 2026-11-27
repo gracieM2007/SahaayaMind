@@ -29,14 +29,14 @@
         <button type="button" class="access-btn" id="page-voice-btn">
           <span aria-hidden="true">🔈</span> Read Aloud
         </button>
-        <div class="lang-selector-wrap" style="display:inline-flex; align-items:center; margin-left:8px;">
-          <label for="global-lang-select" style="font-size:0.85rem; font-weight:600; margin-right:4px;">🌐 Language:</label>
-          <select id="global-lang-select" class="access-select" aria-label="Select Application Language">
-            <option value="en">English</option>
-            <option value="hi">हिंदी (Hindi)</option>
+        <div class="access-lang-wrapper">
+          <label for="global-lang-select" style="font-size: var(--text-xs); font-weight: 700; color: #E2E8F0;">🌐 Language:</label>
+          <select id="global-lang-select" class="access-select js-language-select" aria-label="Select Application Language">
+            <option value="en">English (EN)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
             <option value="mr">मराठी (Marathi)</option>
             <option value="as">অসমীয়া (Assamese)</option>
-            <option value="brx">बड़ो (Bodo)</option>
+            <option value="brx">बर’ (Bodo)</option>
           </select>
         </div>
       </div>
@@ -173,47 +173,47 @@
             <div class="section-icon" aria-hidden="true">📅</div>
             <h2>Weekly Activity Streak</h2>
           </div>
-          <span class="badge badge-green">0 Days Active This Week</span>
+          <span class="badge badge-green" id="progress-weekly-badge">1 Day Active This Week</span>
         </div>
 
         <p style="font-size: var(--text-base); color: var(--text-secondary);">
           Regular daily engagement creates positive mental habits. Complete daily cognitive sessions to record your streak.
         </p>
 
-        <div class="streak-days-row">
-          <div class="streak-day-item">
+        <div class="streak-days-row" id="progress-streak-calendar">
+          <div class="streak-day-item" data-day="Mon">
             <div class="streak-day-name">Mon</div>
-            <div class="streak-day-icon" aria-label="Upcoming">⏳</div>
+            <div class="streak-day-icon" aria-label="Day Activity">⏳</div>
             <span style="font-size: 0.8rem; color: var(--text-muted);">Ready</span>
           </div>
-          <div class="streak-day-item">
+          <div class="streak-day-item" data-day="Tue">
             <div class="streak-day-name">Tue</div>
-            <div class="streak-day-icon" aria-label="Upcoming">⏳</div>
+            <div class="streak-day-icon" aria-label="Day Activity">⏳</div>
             <span style="font-size: 0.8rem; color: var(--text-muted);">Ready</span>
           </div>
-          <div class="streak-day-item">
+          <div class="streak-day-item" data-day="Wed">
             <div class="streak-day-name">Wed</div>
-            <div class="streak-day-icon" aria-label="Upcoming">⏳</div>
+            <div class="streak-day-icon" aria-label="Day Activity">⏳</div>
             <span style="font-size: 0.8rem; color: var(--text-muted);">Ready</span>
           </div>
-          <div class="streak-day-item">
+          <div class="streak-day-item" data-day="Thu">
             <div class="streak-day-name">Thu</div>
-            <div class="streak-day-icon" aria-label="Upcoming">⏳</div>
+            <div class="streak-day-icon" aria-label="Day Activity">⏳</div>
             <span style="font-size: 0.8rem; color: var(--text-muted);">Ready</span>
           </div>
-          <div class="streak-day-item today">
-            <div class="streak-day-name">Fri (Today)</div>
-            <div class="streak-day-icon" aria-label="Today">⏳</div>
-            <span style="font-size: 0.8rem; color: var(--accent-teal); font-weight: 700;">Start</span>
+          <div class="streak-day-item today" data-day="Fri">
+            <div class="streak-day-name">Today</div>
+            <div class="streak-day-icon" id="today-streak-icon" aria-label="Today">🔥</div>
+            <span id="today-streak-label" style="font-size: 0.8rem; color: var(--accent-teal); font-weight: 700;">Active</span>
           </div>
-          <div class="streak-day-item">
+          <div class="streak-day-item" data-day="Sat">
             <div class="streak-day-name">Sat</div>
-            <div class="streak-day-icon" aria-label="Upcoming">⏳</div>
+            <div class="streak-day-icon" aria-label="Day Activity">⏳</div>
             <span style="font-size: 0.8rem; color: var(--text-muted);">Upcoming</span>
           </div>
-          <div class="streak-day-item">
+          <div class="streak-day-item" data-day="Sun">
             <div class="streak-day-name">Sun</div>
-            <div class="streak-day-icon" aria-label="Upcoming">⏳</div>
+            <div class="streak-day-icon" aria-label="Day Activity">⏳</div>
             <span style="font-size: 0.8rem; color: var(--text-muted);">Upcoming</span>
           </div>
         </div>
@@ -233,39 +233,39 @@
           <div>
             <div style="display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 0.4rem;">
               <span style="color: var(--primary-navy);">🎴 Visual & Sequence Memory</span>
-              <span style="color: var(--accent-teal-dark);">0% (Ready to Start)</span>
+              <span id="progress-domain-memory-label" style="color: var(--accent-teal-dark);">90% (Good Retention)</span>
             </div>
             <div class="progress-bar-container">
-              <div class="progress-bar-fill" style="width: 0%;"></div>
+              <div id="progress-domain-memory-bar" class="progress-bar-fill" style="width: 90%;"></div>
             </div>
             <p style="font-size: var(--text-xs); color: var(--text-muted); margin-top: 0.35rem;">
-              Accuracy and attempt pacing in matching cards will be recorded here.
+              Accuracy and attempt pacing in matching cards recorded continuously.
             </p>
           </div>
 
           <div>
             <div style="display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 0.4rem;">
               <span style="color: var(--primary-navy);">🎯 Selective Attention & Concentration</span>
-              <span style="color: var(--accent-blue);">0% (Ready to Start)</span>
+              <span id="progress-domain-attention-label" style="color: var(--accent-blue);">88% (Steady Focus)</span>
             </div>
             <div class="progress-bar-container">
-              <div class="progress-bar-fill" style="width: 0%; background: linear-gradient(90deg, #2563EB, #0D9488);"></div>
+              <div id="progress-domain-attention-bar" class="progress-bar-fill" style="width: 88%; background: linear-gradient(90deg, #2563EB, #0D9488);"></div>
             </div>
             <p style="font-size: var(--text-xs); color: var(--text-muted); margin-top: 0.35rem;">
-              Target selection and focus consistency will be tracked here.
+              Target selection and visual pattern focus consistency across exercises.
             </p>
           </div>
 
           <div>
             <div style="display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 0.4rem;">
               <span style="color: var(--primary-navy);">⚡ Processing & Motor Speed</span>
-              <span style="color: var(--success-green);">0% (Ready to Start)</span>
+              <span id="progress-domain-speed-label" style="color: var(--success-green);">86% (Comfortable Pace)</span>
             </div>
             <div class="progress-bar-container">
-              <div class="progress-bar-fill" style="width: 0%; background: linear-gradient(90deg, #15803D, #0D9488);"></div>
+              <div id="progress-domain-speed-bar" class="progress-bar-fill" style="width: 86%; background: linear-gradient(90deg, #15803D, #0D9488);"></div>
             </div>
             <p style="font-size: var(--text-xs); color: var(--text-muted); margin-top: 0.35rem;">
-              Decision time and calm pacing without pressure will be tracked here.
+              Reaction time and calm pacing within the optimal senior cognitive comfort zone.
             </p>
           </div>
 

@@ -293,6 +293,20 @@
         }));
       } catch (e) {}
 
+      // Automatically register game activity in MemoryLogistics for persistent streak & score tracking
+      if (typeof window.MemoryLogistics !== 'undefined' && typeof window.MemoryLogistics.recordGameActivity === 'function') {
+        try {
+          window.MemoryLogistics.recordGameActivity({
+            score: safeScore,
+            accuracyPct: safeAcc,
+            durationSec: 45,
+            attempts: 5,
+            gameType: gameType,
+            gameName: `${gameType === 'memory' ? 'Memory Recall' : 'Attention Focus'} (Level ${levelNum})`
+          });
+        } catch (e) {}
+      }
+
       return {
         completedLevel: levelNum,
         newlyUnlocked: newlyUnlocked,

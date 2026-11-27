@@ -29,7 +29,7 @@
   --info-bg: #EDE9FE;
 
   /* Neutrals & Backgrounds */
-  --bg-page: #F8FAFC;             /* Soothing soft off-white/slate */
+  --bg-page: #F4FBF9;             /* Bright, calming healthcare mint-white */
   --bg-surface: #FFFFFF;          /* Pure white card surface */
   --bg-subtle: #F1F5F9;           /* Soft section highlight */
   --border-subtle: #E2E8F0;       /* Crisp accessible borders */
@@ -141,7 +141,8 @@ body {
   font-size: var(--text-base);
   line-height: 1.6;
   color: var(--text-primary);
-  background-color: var(--bg-page);
+  background: linear-gradient(180deg, #F0FDFA 0%, #F8FCFB 25%, #FFFFFF 100%);
+  background-attachment: fixed;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
